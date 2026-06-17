@@ -1,9 +1,25 @@
 <script setup lang="ts">
-import { RouterLink, RouterView, useRoute } from 'vue-router'
-import { computed } from 'vue'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+import { computed, onMounted } from 'vue'
+import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
+const router = useRouter()
+const auth = useAuthStore()
+
 const hideNav = computed(() => route.meta.hideNav === true)
+
+onMounted(async () => {
+  // Validate stored token on app startup
+  if (auth.token && !auth.user) {
+    await auth.checkAuth()
+  }
+})
+
+function handleLogout() {
+  auth.logout()
+  router.push('/login')
+}
 </script>
 
 <template>
@@ -22,6 +38,12 @@ const hideNav = computed(() => route.meta.hideNav === true)
       <RouterLink to="/track" class="app-nav__link">
         🔍 Track
       </RouterLink>
+    </div>
+    <div class="app-nav__user" v-if="auth.user">
+      <span class="app-nav__user-name">{{ auth.user.name }}</span>
+      <button class="app-nav__logout" @click="handleLogout" id="logout-btn">
+        Logout
+      </button>
     </div>
   </nav>
 
