@@ -23,6 +23,12 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
+      path: '/packages',
+      name: 'packages',
+      component: () => import('../views/PackageListView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
       path: '/track',
       name: 'tracking',
       component: () => import('../views/PublicTrackingView.vue'),

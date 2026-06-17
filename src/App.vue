@@ -35,6 +35,9 @@ function handleLogout() {
       <RouterLink to="/packages/new" class="app-nav__link">
         ➕ New Package
       </RouterLink>
+      <RouterLink to="/packages" class="app-nav__link">
+        📋 Packages
+      </RouterLink>
       <RouterLink to="/track" class="app-nav__link">
         🔍 Track
       </RouterLink>

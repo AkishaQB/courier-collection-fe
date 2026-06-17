@@ -31,7 +31,7 @@ export const usePackageStore = defineStore('package', () => {
     creating.value = true
     createError.value = null
     try {
-      const { data } = await api.post<CreatePackageResult>('/api/packages', input)
+      const { data } = await api.post<CreatePackageResult>('/api/packages/create', input)
       return data
     } catch (err: any) {
       createError.value =
